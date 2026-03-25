@@ -1,0 +1,124 @@
+{
+  "theme": "dark",
+  "archetype": "7 (Electric & Neon) - Tactical Desktop App Variant",
+  "typography": {
+    "heading_font": "Chivo",
+    "body_font": "JetBrains Mono",
+    "logo_font": "Chivo",
+    "scale": {
+      "h1": "text-2xl font-black uppercase tracking-widest",
+      "h2": "text-lg font-bold uppercase tracking-wider",
+      "h3": "text-sm font-semibold uppercase tracking-wider",
+      "body": "text-xs font-mono",
+      "logs": "text-[10px] sm:text-xs font-mono"
+    }
+  },
+  "colors": {
+    "background": {
+      "page": "#000000",
+      "window": "#0A0B10",
+      "header": "#05050A",
+      "panel": "#12141D",
+      "input": "#0A0B10"
+    },
+    "border": {
+      "default": "rgba(30, 58, 138, 0.3)",
+      "highlight": "rgba(59, 130, 246, 0.5)",
+      "focus": "rgba(96, 165, 250, 0.8)"
+    },
+    "text": {
+      "primary": "#E2E8F0",
+      "secondary": "#94A3B8",
+      "muted": "#64748B",
+      "accent": "#60A5FA",
+      "success": "#4ADE80",
+      "error": "#F87171"
+    },
+    "accent": {
+      "primary": "#2563EB",
+      "primary_hover": "#3B82F6",
+      "glow": "rgba(59, 130, 246, 0.4)"
+    }
+  },
+  "layout": {
+    "spacing_scale": "tight",
+    "container": "max-w-6xl w-full h-[85vh] min-h-[750px]",
+    "grid": {
+      "main": "grid grid-cols-1 lg:grid-cols-12 gap-4",
+      "left": "col-span-1 lg:col-span-3 flex flex-col gap-4",
+      "center": "col-span-1 lg:col-span-6 flex flex-col gap-4",
+      "right": "col-span-1 lg:col-span-3 flex flex-col gap-4"
+    },
+    "panels": {
+      "default": "bg-[#12141D] border border-blue-900/30 rounded-md p-4 relative overflow-hidden"
+    }
+  },
+  "components": {
+    "window": {
+      "wrapper": "flex flex-col rounded-lg border border-blue-900/50 shadow-[0_0_40px_rgba(0,0,0,0.8)] overflow-hidden bg-[#0A0B10] backdrop-blur-xl relative",
+      "header": "flex items-center justify-between px-4 py-2 bg-[#05050A] border-b border-blue-900/50 select-none",
+      "controls": "flex items-center gap-3",
+      "control_btn": "w-3 h-3 rounded-full hover:opacity-80 transition-opacity"
+    },
+    "buttons": {
+      "primary": "bg-blue-600 hover:bg-blue-500 text-white rounded-sm border border-blue-400/50 shadow-[0_0_10px_rgba(37,99,235,0.4)] transition-all uppercase tracking-widest text-xs font-bold py-2 px-4 flex items-center justify-center gap-2",
+      "secondary": "bg-[#1A1D27] hover:bg-[#222634] text-slate-300 border border-slate-700/50 rounded-sm transition-all uppercase tracking-widest text-xs py-2 px-4 flex items-center justify-center gap-2"
+    },
+    "inputs": {
+      "default": "bg-[#0A0B10] border border-blue-900/50 text-blue-100 placeholder:text-blue-900/50 rounded-sm focus:ring-1 focus:ring-blue-500 focus:border-blue-500 font-mono text-sm px-3 py-2 w-full outline-none transition-all"
+    },
+    "toggles": {
+      "wrapper": "flex items-center justify-between py-1.5",
+      "label": "text-xs font-mono text-slate-300 uppercase tracking-wide",
+      "switch": "data-[state=checked]:bg-blue-600 data-[state=unchecked]:bg-slate-800 border-border"
+    },
+    "logs": {
+      "container": "bg-[#05050A] border border-blue-900/30 rounded-sm p-3 font-mono text-[10px] text-blue-400 h-40 overflow-y-auto flex flex-col gap-1 shadow-inner",
+      "line_success": "text-green-400",
+      "line_info": "text-blue-400",
+      "line_error": "text-red-400",
+      "line_warning": "text-yellow-400"
+    }
+  },
+  "visual_enhancers": {
+    "scanlines": "absolute inset-0 pointer-events-none opacity-5 bg-[linear-gradient(rgba(255,255,255,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] z-50",
+    "glow": "absolute w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none",
+    "glass": "backdrop-blur-md bg-black/40",
+    "borders": "border border-blue-900/30"
+  },
+  "media": {
+    "images": [
+      {
+        "category": "mouse_center",
+        "url": "https://images.unsplash.com/photo-1629429408209-1f912961dbd8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwzfHxnYW1pbmclMjBtb3VzZXxlbnwwfHx8fDE3NzQ0NjE4Njl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "High-tech gaming mouse image to be placed in the center column. Apply mix-blend-screen or opacity adjustments if needed."
+      },
+      {
+         "category": "background",
+         "url": "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHx0ZWNoJTIwYmFja2dyb3VuZCUyMGRhcmt8ZW58MHx8fHwxNzAzMzgxNjIzfDA&ixlib=rb-4.0.3&q=80&w=1920",
+         "description": "Subtle dark tech background for the page behind the window."
+      }
+    ]
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-out",
+    "logs_entry": "animate-in fade-in slide-in-from-bottom-2 duration-300"
+  },
+  "libraries_to_install": [
+    "lucide-react",
+    "recharts",
+    "@radix-ui/react-switch"
+  ],
+  "instructions_to_main_agent": [
+    "Build a desktop software window UI using Tailwind. The entire application should look like a floating desktop window with a custom title bar.",
+    "The body of the webpage should have the tech background image, very dark, centered app window.",
+    "Implement the title bar with fake close/minimize/maximize buttons on the right and the app name 'XTOM MOUSE AIMBOT' on the left.",
+    "Left column: KeyAuth login form with a 'Connect' button. Below that, a 'Clear Temp' button. Below that, a black log console simulating a command prompt.",
+    "Center column: A hero gaming mouse image, underneath it an Acceleration Slider, and below that a Recharts LineChart displaying some simulated tracking or aimbot points with a blue glowing line.",
+    "Right column: A scrollable or dense list of toggles for optimizations (FPS, Keyboard, Network, etc.) using Shadcn-like Switch components.",
+    "Settings Panel: Include numeric inputs for INDEX, Z/X, Y/X, and an 'APPLY SETTINGS' button at the bottom.",
+    "Use JetBrains Mono heavily for inputs, labels, and logs.",
+    "Include a 'data-testid' for all inputs, buttons, and switches.",
+    "Use Recharts for the line graph visualization with a dark theme (no grid lines or very subtle ones, transparent background, blue line)."
+  ]
+}
