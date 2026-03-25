@@ -30,6 +30,8 @@ import {
   Lock,
   LogOut,
   Check,
+  Target,
+  Move,
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -170,6 +172,9 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
     index_value: 0,
     zx_value: 54,
     yx_value: 23,
+    dpi_value: 800,
+    x_sensitivity: 1.0,
+    y_sensitivity: 1.0,
     boost_fps_v1: false,
     boost_fps_v2: false,
     keyboard_optimizer: false,
@@ -429,6 +434,94 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
                 />
               </LineChart>
             </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* DPI & Sensitivity Panel */}
+        <div className="panel" data-testid="dpi-sensitivity-panel">
+          <div className="panel-header">
+            <Target className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">DPI & Sensitivity</span>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* DPI Setting */}
+            <div className="bg-[#0d0d0d] rounded-lg p-4 border border-white/5">
+              <div className="flex items-center gap-2 mb-3">
+                <Target className="w-4 h-4 text-stone-500" />
+                <span className="text-xs text-stone-400 font-medium uppercase tracking-wider">DPI</span>
+              </div>
+              <input
+                type="number"
+                value={settings.dpi_value}
+                onChange={(e) => updateSetting("dpi_value", parseInt(e.target.value) || 0)}
+                className="w-full bg-transparent border border-white/10 rounded px-3 py-2 text-xl font-mono text-stone-100 text-center focus:border-white/25 focus:outline-none transition-colors"
+                data-testid="dpi-input"
+                min="100"
+                max="16000"
+                step="100"
+              />
+              <div className="flex justify-between mt-2 text-[10px] text-stone-600">
+                <span>100</span>
+                <span>16000</span>
+              </div>
+            </div>
+
+            {/* X Sensitivity */}
+            <div className="bg-[#0d0d0d] rounded-lg p-4 border border-white/5">
+              <div className="flex items-center gap-2 mb-3">
+                <Move className="w-4 h-4 text-stone-500" />
+                <span className="text-xs text-stone-400 font-medium uppercase tracking-wider">X Sens</span>
+              </div>
+              <input
+                type="number"
+                value={settings.x_sensitivity}
+                onChange={(e) => updateSetting("x_sensitivity", parseFloat(e.target.value) || 0)}
+                className="w-full bg-transparent border border-white/10 rounded px-3 py-2 text-xl font-mono text-stone-100 text-center focus:border-white/25 focus:outline-none transition-colors"
+                data-testid="x-sensitivity-input"
+                min="0.1"
+                max="10"
+                step="0.1"
+              />
+              <div className="mt-3">
+                <Slider
+                  value={[settings.x_sensitivity * 10]}
+                  onValueChange={(value) => updateSetting("x_sensitivity", value[0] / 10)}
+                  max={100}
+                  step={1}
+                  className="w-full"
+                  data-testid="x-sensitivity-slider"
+                />
+              </div>
+            </div>
+
+            {/* Y Sensitivity */}
+            <div className="bg-[#0d0d0d] rounded-lg p-4 border border-white/5">
+              <div className="flex items-center gap-2 mb-3">
+                <Move className="w-4 h-4 text-stone-500 rotate-90" />
+                <span className="text-xs text-stone-400 font-medium uppercase tracking-wider">Y Sens</span>
+              </div>
+              <input
+                type="number"
+                value={settings.y_sensitivity}
+                onChange={(e) => updateSetting("y_sensitivity", parseFloat(e.target.value) || 0)}
+                className="w-full bg-transparent border border-white/10 rounded px-3 py-2 text-xl font-mono text-stone-100 text-center focus:border-white/25 focus:outline-none transition-colors"
+                data-testid="y-sensitivity-input"
+                min="0.1"
+                max="10"
+                step="0.1"
+              />
+              <div className="mt-3">
+                <Slider
+                  value={[settings.y_sensitivity * 10]}
+                  onValueChange={(value) => updateSetting("y_sensitivity", value[0] / 10)}
+                  max={100}
+                  step={1}
+                  className="w-full"
+                  data-testid="y-sensitivity-slider"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

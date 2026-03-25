@@ -1,0 +1,181 @@
+{
+  "summary": {
+    "total_tests": 12,
+    "passed_tests": 5,
+    "failed_tests": 7,
+    "success_rate": 41.66666666666667
+  },
+  "detailed_results": [
+    {
+      "name": "Root API",
+      "method": "GET",
+      "endpoint": "",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "XTOM AI AIMLOCK MOUSE API v1.0"
+      }
+    },
+    {
+      "name": "KeyAuth Login",
+      "method": "POST",
+      "endpoint": "auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "success": false,
+        "message": "Invalid username",
+        "session_id": null,
+        "username": null,
+        "subscription": null,
+        "expiry": null
+      }
+    },
+    {
+      "name": "Verify Session",
+      "method": "GET",
+      "endpoint": "auth/verify/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "valid": false
+      }
+    },
+    {
+      "name": "Get Default Settings",
+      "method": "GET",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "session_id": "mock_session_12345",
+        "mouse_acceleration": 0,
+        "index_value": 0,
+        "zx_value": 54,
+        "yx_value": 23,
+        "dpi_value": 800,
+        "x_sensitivity": 1.0,
+        "y_sensitivity": 1.0,
+        "boost_fps_v1": false,
+        "boost_fps_v2": false,
+        "keyboard_optimizer": false,
+        "network_optimizer": false,
+        "mouse_optimizer": false,
+        "zero_input_lag": false,
+        "monitor_1ms": false,
+        "fullscreen_fix": false,
+        "gpu_tweaks": false,
+        "live_counter": false
+      }
+    },
+    {
+      "name": "Save DPI & Sensitivity Settings",
+      "method": "POST",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 401,
+      "success": false,
+      "response_data": {
+        "detail": "Invalid session"
+      }
+    },
+    {
+      "name": "Retrieve Saved Settings",
+      "method": "GET",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "session_id": "mock_session_12345",
+        "mouse_acceleration": 0,
+        "index_value": 0,
+        "zx_value": 54,
+        "yx_value": 23,
+        "dpi_value": 800,
+        "x_sensitivity": 1.0,
+        "y_sensitivity": 1.0,
+        "boost_fps_v1": false,
+        "boost_fps_v2": false,
+        "keyboard_optimizer": false,
+        "network_optimizer": false,
+        "mouse_optimizer": false,
+        "zero_input_lag": false,
+        "monitor_1ms": false,
+        "fullscreen_fix": false,
+        "gpu_tweaks": false,
+        "live_counter": false
+      }
+    },
+    {
+      "name": "DPI Boundary Test - minimum DPI",
+      "method": "POST",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 401,
+      "success": false,
+      "response_data": {
+        "detail": "Invalid session"
+      }
+    },
+    {
+      "name": "DPI Boundary Test - maximum DPI",
+      "method": "POST",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 401,
+      "success": false,
+      "response_data": {
+        "detail": "Invalid session"
+      }
+    },
+    {
+      "name": "DPI Boundary Test - default DPI",
+      "method": "POST",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 401,
+      "success": false,
+      "response_data": {
+        "detail": "Invalid session"
+      }
+    },
+    {
+      "name": "Sensitivity Boundary Test - minimum sensitivity",
+      "method": "POST",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 401,
+      "success": false,
+      "response_data": {
+        "detail": "Invalid session"
+      }
+    },
+    {
+      "name": "Sensitivity Boundary Test - maximum sensitivity",
+      "method": "POST",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 401,
+      "success": false,
+      "response_data": {
+        "detail": "Invalid session"
+      }
+    },
+    {
+      "name": "Sensitivity Boundary Test - default sensitivity",
+      "method": "POST",
+      "endpoint": "settings/mock_session_12345",
+      "expected_status": 200,
+      "actual_status": 401,
+      "success": false,
+      "response_data": {
+        "detail": "Invalid session"
+      }
+    }
+  ]
+}

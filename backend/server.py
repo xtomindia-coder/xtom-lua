@@ -84,6 +84,9 @@ class UserSettingsUpdate(BaseModel):
     index_value: Optional[int] = None
     zx_value: Optional[int] = None
     yx_value: Optional[int] = None
+    dpi_value: Optional[int] = None
+    x_sensitivity: Optional[float] = None
+    y_sensitivity: Optional[float] = None
     boost_fps_v1: Optional[bool] = None
     boost_fps_v2: Optional[bool] = None
     keyboard_optimizer: Optional[bool] = None
@@ -251,6 +254,9 @@ async def get_settings(session_id: str):
         "index_value": 0,
         "zx_value": 54,
         "yx_value": 23,
+        "dpi_value": 800,
+        "x_sensitivity": 1.0,
+        "y_sensitivity": 1.0,
         "boost_fps_v1": False,
         "boost_fps_v2": False,
         "keyboard_optimizer": False,
