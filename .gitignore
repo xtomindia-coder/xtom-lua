@@ -82,3 +82,7 @@ memory/test_credentials.md
 android-sdk/frontend/node_modules/.cache/default-development/1.pack
 frontend/node_modules/.cache/default-development/1.pack
 electron/node_modules/electron/dist/electron
+-e 
+# Environment files
+*.env
+*.env.*
