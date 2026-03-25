@@ -25,44 +25,50 @@ import {
   Gauge,
   Play,
   X,
-  Minus,
-  Square,
   Shield,
+  User,
   Lock,
+  LogOut,
+  Check,
 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Logo URL
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_mouse-auth-deploy/artifacts/9zp01mth_LOGO.png";
+
 // Login Screen Component
 const LoginScreen = ({ onLogin, logs, addLog }) => {
-  const [licenseKey, setLicenseKey] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    if (!licenseKey.trim()) {
-      toast.error("Please enter a license key");
-      addLog("error", "License key required");
+    if (!username.trim() || !password.trim()) {
+      toast.error("Please enter username and password");
+      addLog("error", "Username and password required");
       return;
     }
 
     setIsLoading(true);
-    addLog("info", "Connecting to KeyAuth servers...");
+    addLog("info", "Connecting to authentication server...");
 
     try {
       const response = await axios.post(`${API}/auth/login`, {
-        license_key: licenseKey,
+        username: username,
+        password: password,
       });
 
       if (response.data.success) {
-        addLog("success", "License validated successfully");
-        addLog("success", `Welcome, ${response.data.username || "User"}!`);
+        addLog("success", "Authentication successful");
+        addLog("success", `Welcome, ${response.data.username || username}!`);
         toast.success("Login successful!");
         onLogin(response.data);
       } else {
         addLog("error", response.data.message || "Authentication failed");
-        toast.error(response.data.message || "Invalid license key");
+        toast.error(response.data.message || "Invalid credentials");
       }
     } catch (error) {
       const errorMsg = error.response?.data?.message || "Connection failed";
@@ -75,52 +81,74 @@ const LoginScreen = ({ onLogin, logs, addLog }) => {
 
   return (
     <div className="login-container" data-testid="login-screen">
-      <div className="flex flex-col items-center gap-4">
-        <Shield className="w-16 h-16 text-blue-500" />
-        <h1 className="login-logo">XTOM MOUSE</h1>
-        <p className="text-slate-400 text-sm font-mono tracking-wider">
-          AIMBOT SOFTWARE v1.0
-        </p>
+      <div className="flex flex-col items-center gap-6">
+        <img 
+          src={LOGO_URL} 
+          alt="XTOM AI" 
+          className="login-logo"
+          style={{ 
+            filter: 'brightness(1.1)',
+            mixBlendMode: 'lighten'
+          }}
+          data-testid="login-logo"
+        />
+        <div className="text-center">
+          <h1 className="login-title">XTOM AI AIMLOCK MOUSE</h1>
+          <p className="text-sm text-stone-500 tracking-widest uppercase mt-2">PROFESSIONAL AIMLOCK v1.0</p>
+        </div>
       </div>
 
       <form onSubmit={handleLogin} className="login-form">
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
           <input
             type="text"
-            value={licenseKey}
-            onChange={(e) => setLicenseKey(e.target.value)}
-            placeholder="Enter License Key"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="Username"
             className="input-field pl-10"
-            data-testid="license-key-input"
+            data-testid="username-input"
+            disabled={isLoading}
+          />
+        </div>
+
+        <div className="relative">
+          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Password"
+            className="input-field pl-10"
+            data-testid="password-input"
             disabled={isLoading}
           />
         </div>
 
         <button
           type="submit"
-          className="btn-primary w-full flex items-center justify-center gap-2"
+          className="btn-primary w-full flex items-center justify-center gap-2 mt-2"
           disabled={isLoading}
           data-testid="login-button"
         >
           {isLoading ? (
             <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              Connecting...
+              <div className="w-4 h-4 border-2 border-stone-900 border-t-transparent rounded-full animate-spin" />
+              Authenticating...
             </>
           ) : (
             <>
-              <Zap className="w-4 h-4" />
-              Connect
+              <Shield className="w-4 h-4" />
+              Login
             </>
           )}
         </button>
       </form>
 
       <div className="w-full max-w-md">
-        <div className="panel-header">
-          <Terminal className="w-4 h-4 text-blue-400" />
-          <span className="panel-title">Console</span>
+        <div className="flex items-center gap-2 mb-3">
+          <Terminal className="w-4 h-4 text-stone-500" />
+          <span className="text-[10px] font-medium text-stone-500 uppercase tracking-wider">System Console</span>
         </div>
         <div className="log-console" data-testid="login-console">
           {logs.map((log, index) => (
@@ -199,7 +227,7 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
 
   const handleClearTemp = async () => {
     setIsClearing(true);
-    addLog("info", "Clearing temp files...");
+    addLog("info", "Clearing temporary files...");
 
     try {
       const response = await axios.post(
@@ -222,15 +250,15 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
 
   const handleApplySettings = async () => {
     setIsApplying(true);
-    addLog("info", "Applying settings...");
+    addLog("info", "Applying configuration...");
 
     try {
       const response = await axios.post(
         `${API}/apply-settings/${session.session_id}`
       );
       if (response.data.success) {
-        addLog("success", "Settings applied to system");
-        toast.success("Settings applied successfully!");
+        addLog("success", "Configuration applied successfully");
+        toast.success("Settings applied!");
       }
     } catch (error) {
       addLog("error", "Failed to apply settings");
@@ -241,61 +269,21 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
   };
 
   const toggleOptions = [
-    {
-      key: "boost_fps_v1",
-      label: "BOOST FPS V1",
-      icon: Zap,
-    },
-    {
-      key: "boost_fps_v2",
-      label: "BOOST FPS V2",
-      icon: Zap,
-    },
-    {
-      key: "keyboard_optimizer",
-      label: "Keyboard Optimizer",
-      icon: Keyboard,
-    },
-    {
-      key: "network_optimizer",
-      label: "Network Optimizer",
-      icon: Wifi,
-    },
-    {
-      key: "mouse_optimizer",
-      label: "Mouse Optimizer",
-      icon: Mouse,
-    },
-    {
-      key: "zero_input_lag",
-      label: "0 Input Lag",
-      icon: Gauge,
-    },
-    {
-      key: "monitor_1ms",
-      label: "Monitor 1MS",
-      icon: Monitor,
-    },
-    {
-      key: "fullscreen_fix",
-      label: "Fullscreen Fix",
-      icon: Monitor,
-    },
-    {
-      key: "gpu_tweaks",
-      label: "GPU Tweaks",
-      icon: Gamepad2,
-    },
-    {
-      key: "live_counter",
-      label: "Live Counter",
-      icon: Play,
-    },
+    { key: "boost_fps_v1", label: "Boost FPS V1", icon: Zap },
+    { key: "boost_fps_v2", label: "Boost FPS V2", icon: Zap },
+    { key: "keyboard_optimizer", label: "Keyboard Optimizer", icon: Keyboard },
+    { key: "network_optimizer", label: "Network Optimizer", icon: Wifi },
+    { key: "mouse_optimizer", label: "Mouse Optimizer", icon: Mouse },
+    { key: "zero_input_lag", label: "Zero Input Lag", icon: Gauge },
+    { key: "monitor_1ms", label: "Monitor 1MS", icon: Monitor },
+    { key: "fullscreen_fix", label: "Fullscreen Fix", icon: Monitor },
+    { key: "gpu_tweaks", label: "GPU Tweaks", icon: Gamepad2 },
+    { key: "live_counter", label: "Live Counter", icon: Play },
   ];
 
   return (
     <div
-      className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4"
+      className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-5"
       data-testid="dashboard"
     >
       {/* Left Column */}
@@ -303,11 +291,11 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
         {/* Clear Temp Panel */}
         <div className="panel" data-testid="clear-temp-panel">
           <div className="panel-header">
-            <Trash2 className="w-4 h-4 text-blue-400" />
-            <span className="panel-title">Clear Temp:</span>
+            <Trash2 className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">Clear Temp</span>
           </div>
-          <p className="text-xs text-slate-400 mb-3 font-mono">
-            Clear Temp files
+          <p className="text-xs text-stone-500 mb-4">
+            Remove temporary system files
           </p>
           <button
             onClick={handleClearTemp}
@@ -316,19 +304,19 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
             data-testid="clear-temp-button"
           >
             {isClearing ? (
-              <div className="w-4 h-4 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" />
+              <div className="w-4 h-4 border-2 border-stone-400 border-t-transparent rounded-full animate-spin" />
             ) : (
               <Trash2 className="w-4 h-4" />
             )}
-            Clear
+            Clear Files
           </button>
         </div>
 
         {/* Command Prompt Panel */}
         <div className="panel flex-1" data-testid="command-prompt-panel">
           <div className="panel-header">
-            <Terminal className="w-4 h-4 text-blue-400" />
-            <span className="panel-title">Command Prompt</span>
+            <Terminal className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">System Log</span>
           </div>
           <div className="log-console" data-testid="command-console">
             {logs.map((log, index) => (
@@ -343,20 +331,19 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
         {/* Optimization Panel */}
         <div className="panel" data-testid="optimization-panel">
           <div className="panel-header">
-            <Settings className="w-4 h-4 text-blue-400" />
-            <span className="panel-title">Optimization</span>
+            <Settings className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">Optimizations</span>
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-            {toggleOptions.slice(0, 10).map((option) => (
+          <div className="space-y-0">
+            {toggleOptions.slice(0, 5).map((option) => (
               <div key={option.key} className="toggle-item">
-                <span className="toggle-label text-[10px]">{option.label}</span>
+                <span className="toggle-label">{option.label}</span>
                 <Switch
                   checked={settings[option.key]}
                   onCheckedChange={(checked) =>
                     updateSetting(option.key, checked)
                   }
                   data-testid={`toggle-${option.key}`}
-                  className="scale-75"
                 />
               </div>
             ))}
@@ -369,16 +356,18 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
         {/* Home Panel with Mouse */}
         <div className="panel" data-testid="home-panel">
           <div className="panel-header">
-            <Settings className="w-4 h-4 text-blue-400" />
-            <span className="panel-title">Home</span>
+            <Mouse className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">Mouse Control</span>
           </div>
 
           {/* Mouse Acceleration Slider */}
-          <div className="mb-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Mouse className="w-4 h-4 text-blue-400" />
-              <span className="text-xs text-slate-300 font-mono uppercase tracking-wider">
-                Mouse Acceleration:
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs text-stone-400 font-medium uppercase tracking-wider">
+                Acceleration
+              </span>
+              <span className="text-sm text-stone-100 font-mono">
+                {settings.mouse_acceleration}%
               </span>
             </div>
             <Slider
@@ -391,9 +380,6 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
               className="w-full"
               data-testid="acceleration-slider"
             />
-            <div className="text-center text-xs text-blue-400 font-mono mt-1">
-              {settings.mouse_acceleration}%
-            </div>
           </div>
 
           {/* Mouse Image */}
@@ -408,52 +394,55 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
         </div>
 
         {/* Graph Panel */}
-        <div className="panel graph-container" data-testid="graph-panel">
-          <ResponsiveContainer width="100%" height={180}>
-            <LineChart data={graphData}>
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="rgba(30, 58, 138, 0.3)"
-              />
-              <XAxis
-                dataKey="x"
-                stroke="#64748B"
-                tick={{ fill: "#64748B", fontSize: 10 }}
-              />
-              <YAxis
-                stroke="#64748B"
-                tick={{ fill: "#64748B", fontSize: 10 }}
-              />
-              <Line
-                type="monotone"
-                dataKey="points"
-                stroke="#3B82F6"
-                strokeWidth={2}
-                dot={{ fill: "#60A5FA", strokeWidth: 2, r: 4 }}
-                activeDot={{ r: 6, fill: "#60A5FA" }}
-                name="Points"
-              />
-            </LineChart>
-          </ResponsiveContainer>
-          <div className="flex justify-end mt-2">
-            <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
-              <div className="w-3 h-0.5 bg-blue-500" />
-              Points
-            </div>
+        <div className="panel" data-testid="graph-panel">
+          <div className="panel-header">
+            <Gauge className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">Performance Graph</span>
+          </div>
+          <div className="graph-container">
+            <ResponsiveContainer width="100%" height={160}>
+              <LineChart data={graphData}>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="rgba(255, 255, 255, 0.05)"
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="x"
+                  stroke="#57534e"
+                  tick={{ fill: "#57534e", fontSize: 10 }}
+                  axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+                />
+                <YAxis
+                  stroke="#57534e"
+                  tick={{ fill: "#57534e", fontSize: 10 }}
+                  axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="points"
+                  stroke="#fafaf9"
+                  strokeWidth={2}
+                  dot={{ fill: "#fafaf9", strokeWidth: 0, r: 3 }}
+                  activeDot={{ r: 5, fill: "#fafaf9" }}
+                  name="Points"
+                />
+              </LineChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </div>
 
       {/* Right Column */}
       <div className="lg:col-span-3 flex flex-col gap-4">
-        {/* Settings Apply Panel */}
+        {/* Apply Settings Panel */}
         <div className="panel" data-testid="settings-apply-panel">
           <div className="panel-header">
-            <Settings className="w-4 h-4 text-blue-400" />
-            <span className="panel-title">Settings Apply:</span>
+            <Check className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">Apply Settings</span>
           </div>
-          <p className="text-xs text-slate-400 mb-3 font-mono">
-            Apply Settings in every game.
+          <p className="text-xs text-stone-500 mb-4">
+            Apply configuration to all games
           </p>
           <button
             onClick={handleApplySettings}
@@ -462,7 +451,7 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
             data-testid="apply-button"
           >
             {isApplying ? (
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <div className="w-4 h-4 border-2 border-stone-900 border-t-transparent rounded-full animate-spin" />
             ) : (
               <Play className="w-4 h-4" />
             )}
@@ -470,14 +459,36 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
           </button>
         </div>
 
-        {/* Settings Panel */}
-        <div className="panel flex-1" data-testid="settings-panel">
+        {/* More Optimizations */}
+        <div className="panel" data-testid="more-optimizations-panel">
           <div className="panel-header">
-            <Settings className="w-4 h-4 text-blue-400" />
-            <span className="panel-title">Settings</span>
+            <Zap className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">More Options</span>
+          </div>
+          <div className="space-y-0">
+            {toggleOptions.slice(5, 10).map((option) => (
+              <div key={option.key} className="toggle-item">
+                <span className="toggle-label">{option.label}</span>
+                <Switch
+                  checked={settings[option.key]}
+                  onCheckedChange={(checked) =>
+                    updateSetting(option.key, checked)
+                  }
+                  data-testid={`toggle-${option.key}`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Settings Panel */}
+        <div className="panel" data-testid="settings-panel">
+          <div className="panel-header">
+            <Settings className="w-4 h-4 text-stone-400" />
+            <span className="panel-title">Parameters</span>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2">
             <div className="settings-row">
               <input
                 type="number"
@@ -522,27 +533,28 @@ const Dashboard = ({ session, onLogout, logs, addLog }) => {
         {/* User Info Panel */}
         <div className="panel" data-testid="user-info-panel">
           <div className="panel-header">
-            <Shield className="w-4 h-4 text-green-400" />
+            <div className="status-dot" />
             <span className="panel-title text-green-400">Connected</span>
           </div>
-          <div className="space-y-2 text-xs font-mono">
-            <div className="flex justify-between">
-              <span className="text-slate-500">User:</span>
-              <span className="text-blue-400">{session.username || "User"}</span>
+          <div className="space-y-3 text-xs">
+            <div className="flex justify-between items-center">
+              <span className="text-stone-500">User</span>
+              <span className="text-stone-200 font-medium">{session.username || "User"}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500">Plan:</span>
-              <span className="text-green-400">
+            <div className="flex justify-between items-center">
+              <span className="text-stone-500">Plan</span>
+              <span className="text-green-400 font-medium">
                 {session.subscription || "Premium"}
               </span>
             </div>
           </div>
+          <div className="divider" />
           <button
             onClick={onLogout}
-            className="btn-secondary w-full mt-4 flex items-center justify-center gap-2 text-red-400 hover:text-red-300"
+            className="btn-secondary w-full flex items-center justify-center gap-2"
             data-testid="logout-button"
           >
-            <X className="w-4 h-4" />
+            <LogOut className="w-4 h-4" />
             Disconnect
           </button>
         </div>
@@ -569,15 +581,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    addLog("info", "XTOM Mouse Aimbot v1.0");
-    addLog("info", "Waiting for license key...");
+    addLog("info", "XTOM AI AIMLOCK MOUSE v1.0");
+    addLog("info", "Professional Aimlock initialized");
+    addLog("info", "Awaiting authentication...");
 
     // Check for existing session
     const savedSession = localStorage.getItem("xtom_session");
     if (savedSession) {
       try {
         const parsed = JSON.parse(savedSession);
-        // Verify session is still valid
         axios
           .get(`${API}/auth/verify/${parsed.session_id}`)
           .then((response) => {
@@ -585,7 +597,7 @@ function App() {
               setSession(parsed);
               setIsAuthenticated(true);
               addLog("success", "Session restored");
-              addLog("info", `Connected by: ${parsed.username || "User"}`);
+              addLog("info", `Connected as: ${parsed.username || "User"}`);
             } else {
               localStorage.removeItem("xtom_session");
             }
@@ -603,7 +615,7 @@ function App() {
     setSession(sessionData);
     setIsAuthenticated(true);
     localStorage.setItem("xtom_session", JSON.stringify(sessionData));
-    addLog("info", `Connected by: ${sessionData.username || "User"}`);
+    addLog("info", `Connected as: ${sessionData.username || "User"}`);
   };
 
   const handleLogout = () => {
@@ -611,8 +623,8 @@ function App() {
     setIsAuthenticated(false);
     localStorage.removeItem("xtom_session");
     setLogs([]);
-    addLog("info", "Disconnected from server");
-    addLog("info", "Waiting for license key...");
+    addLog("info", "Session terminated");
+    addLog("info", "Awaiting authentication...");
   };
 
   return (
@@ -621,9 +633,10 @@ function App() {
         position="top-right"
         toastOptions={{
           style: {
-            background: "#12141D",
-            border: "1px solid rgba(30, 58, 138, 0.5)",
-            color: "#E2E8F0",
+            background: "#161616",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
+            color: "#fafaf9",
+            fontSize: "12px",
           },
         }}
       />
@@ -632,14 +645,19 @@ function App() {
         className="window-frame w-full max-w-6xl"
         data-testid="main-window"
       >
-        {/* Scanlines overlay */}
-        <div className="scanlines" />
-
         {/* Window Header */}
         <div className="window-header">
           <div className="flex items-center gap-3">
-            <Mouse className="w-5 h-5 text-blue-400" />
-            <span className="window-title">XTOM MOUSE | Aimbot Software</span>
+            <img 
+              src={LOGO_URL} 
+              alt="XTOM" 
+              className="h-5 w-auto"
+              style={{ filter: 'brightness(1.1)', mixBlendMode: 'lighten' }}
+            />
+            <span className="window-title">
+              XTOM AI AIMLOCK MOUSE
+              <span className="window-subtitle">| PROFESSIONAL AIMLOCK</span>
+            </span>
           </div>
           <div className="window-controls">
             <div
@@ -655,7 +673,7 @@ function App() {
         </div>
 
         {/* Window Content */}
-        <div className="min-h-[600px]">
+        <div className="min-h-[620px]">
           {!isAuthenticated ? (
             <LoginScreen onLogin={handleLogin} logs={logs} addLog={addLog} />
           ) : (

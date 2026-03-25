@@ -1,32 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-    --bg-page: #000000;
-    --bg-window: #0A0B10;
-    --bg-header: #05050A;
-    --bg-panel: #12141D;
-    --bg-input: #0A0B10;
-    --border-default: rgba(30, 58, 138, 0.3);
-    --border-highlight: rgba(59, 130, 246, 0.5);
-    --border-focus: rgba(96, 165, 250, 0.8);
-    --text-primary: #E2E8F0;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --text-accent: #60A5FA;
-    --text-success: #4ADE80;
-    --text-error: #F87171;
-    --accent-primary: #2563EB;
-    --accent-hover: #3B82F6;
-    --accent-glow: rgba(59, 130, 246, 0.4);
+    --bg-page: #0a0a0a;
+    --bg-window: #111111;
+    --bg-header: #0d0d0d;
+    --bg-panel: #161616;
+    --bg-input: #0d0d0d;
+    --border-default: rgba(255, 255, 255, 0.06);
+    --border-highlight: rgba(255, 255, 255, 0.12);
+    --border-focus: rgba(255, 255, 255, 0.25);
+    --text-primary: #f5f5f4;
+    --text-secondary: #a8a29e;
+    --text-muted: #78716c;
+    --text-accent: #fafaf9;
+    --text-success: #86efac;
+    --text-error: #fca5a5;
+    --accent-primary: #f5f5f4;
+    --accent-hover: #ffffff;
+    --accent-glow: rgba(255, 255, 255, 0.1);
 }
 
 body {
     margin: 0;
-    font-family: 'Chivo', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--bg-page);
@@ -38,72 +38,41 @@ body {
 }
 
 .font-heading {
-    font-family: 'Chivo', sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 4px;
+    height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--bg-panel);
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--border-highlight);
-    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-primary);
+    background: rgba(255, 255, 255, 0.2);
 }
 
-/* Scanlines effect */
-.scanlines {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.03;
-    background: linear-gradient(rgba(255,255,255,0) 50%, rgba(0,0,0,0.25) 50%);
-    background-size: 100% 4px;
-    z-index: 50;
-}
-
-/* Glow effect */
-.glow-blue {
-    box-shadow: 0 0 20px var(--accent-glow);
-}
-
-.glow-text {
-    text-shadow: 0 0 10px var(--accent-glow);
-}
-
-/* Button glow animation */
-.btn-glow {
-    position: relative;
-    overflow: hidden;
-}
-
-.btn-glow::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
-    transform: translateX(-100%);
-    transition: transform 0.5s ease;
-}
-
-.btn-glow:hover::before {
-    transform: translateX(100%);
+/* Subtle grid pattern */
+.grid-pattern {
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
 }
 
 /* Log entry animation */
 @keyframes logEntry {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(4px);
     }
     to {
         opacity: 1;
@@ -112,21 +81,21 @@ body {
 }
 
 .log-entry {
-    animation: logEntry 0.3s ease forwards;
+    animation: logEntry 0.2s ease forwards;
 }
 
-/* Pulse animation for active states */
-@keyframes pulse-glow {
+/* Subtle pulse for active states */
+@keyframes subtle-pulse {
     0%, 100% {
-        box-shadow: 0 0 5px var(--accent-glow);
+        opacity: 1;
     }
     50% {
-        box-shadow: 0 0 20px var(--accent-glow), 0 0 30px var(--accent-glow);
+        opacity: 0.7;
     }
 }
 
-.pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
+.pulse-subtle {
+    animation: subtle-pulse 2s ease-in-out infinite;
 }
 
 /* Input styles */
@@ -140,54 +109,33 @@ input[type="number"] {
     -moz-appearance: textfield;
 }
 
-/* Slider custom styles */
-.custom-slider::-webkit-slider-thumb {
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--accent-primary);
-    cursor: pointer;
-    box-shadow: 0 0 10px var(--accent-glow);
-}
-
-.custom-slider::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--accent-primary);
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 0 10px var(--accent-glow);
-}
-
 @layer base {
     :root {
-        --background: 0 0% 0%;
-        --foreground: 214 32% 91%;
-        --card: 225 24% 7%;
-        --card-foreground: 214 32% 91%;
-        --popover: 225 24% 7%;
-        --popover-foreground: 214 32% 91%;
-        --primary: 217 91% 60%;
-        --primary-foreground: 0 0% 100%;
-        --secondary: 222 47% 11%;
-        --secondary-foreground: 214 32% 91%;
-        --muted: 222 47% 11%;
-        --muted-foreground: 215 16% 47%;
-        --accent: 217 91% 60%;
-        --accent-foreground: 0 0% 100%;
+        --background: 0 0% 4%;
+        --foreground: 30 6% 96%;
+        --card: 0 0% 7%;
+        --card-foreground: 30 6% 96%;
+        --popover: 0 0% 7%;
+        --popover-foreground: 30 6% 96%;
+        --primary: 30 6% 96%;
+        --primary-foreground: 0 0% 4%;
+        --secondary: 0 0% 9%;
+        --secondary-foreground: 30 6% 96%;
+        --muted: 0 0% 9%;
+        --muted-foreground: 30 4% 46%;
+        --accent: 30 6% 96%;
+        --accent-foreground: 0 0% 4%;
         --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 100%;
-        --border: 217 91% 20%;
-        --input: 222 47% 11%;
-        --ring: 217 91% 60%;
-        --chart-1: 217 91% 60%;
+        --border: 0 0% 12%;
+        --input: 0 0% 9%;
+        --ring: 30 6% 96%;
+        --chart-1: 30 6% 96%;
         --chart-2: 160 60% 45%;
         --chart-3: 30 80% 55%;
         --chart-4: 280 65% 60%;
         --chart-5: 340 75% 55%;
-        --radius: 0.25rem;
+        --radius: 0.375rem;
     }
 }
 

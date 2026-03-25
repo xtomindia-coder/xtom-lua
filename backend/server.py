@@ -45,7 +45,8 @@ class StatusCheckCreate(BaseModel):
 
 
 class KeyAuthLogin(BaseModel):
-    license_key: str
+    username: str
+    password: str
 
 
 class KeyAuthResponse(BaseModel):
@@ -129,8 +130,8 @@ class KeyAuthClient:
             logging.error(f"KeyAuth init error: {e}")
             return {"success": False, "message": str(e)}
     
-    def license_login(self, license_key: str, hwid: str = None) -> dict:
-        """Login with a license key"""
+    def user_login(self, username: str, password: str, hwid: str = None) -> dict:
+        """Login with username and password"""
         if not self.initialized:
             init_result = self.init_session()
             if not init_result.get("success"):
@@ -140,8 +141,9 @@ class KeyAuthClient:
             hwid = hashlib.sha256(str(uuid.uuid4()).encode()).hexdigest()[:32]
         
         data = {
-            "type": "license",
-            "key": license_key,
+            "type": "login",
+            "username": username,
+            "pass": password,
             "sessionid": self.session_id,
             "name": self.name,
             "ownerid": self.ownerid,
@@ -156,19 +158,19 @@ class KeyAuthClient:
                 info = result.get("info", {})
                 return {
                     "success": True,
-                    "message": "License activated successfully",
+                    "message": "Login successful",
                     "session_id": self.session_id,
-                    "username": info.get("username", "User"),
+                    "username": info.get("username", username),
                     "subscription": info.get("subscriptions", [{}])[0].get("subscription", "Premium") if info.get("subscriptions") else "Premium",
                     "expiry": info.get("subscriptions", [{}])[0].get("expiry", "N/A") if info.get("subscriptions") else "N/A"
                 }
             else:
                 return {
                     "success": False,
-                    "message": result.get("message", "Invalid license key")
+                    "message": result.get("message", "Invalid username or password")
                 }
         except Exception as e:
-            logging.error(f"KeyAuth license error: {e}")
+            logging.error(f"KeyAuth login error: {e}")
             return {"success": False, "message": str(e)}
 
 
@@ -179,13 +181,13 @@ keyauth_client = KeyAuthClient(KEYAUTH_NAME, KEYAUTH_OWNERID, KEYAUTH_VERSION)
 # Routes
 @api_router.get("/")
 async def root():
-    return {"message": "XTOM MOUSE AIMBOT API v1.0"}
+    return {"message": "XTOM AI AIMLOCK MOUSE API v1.0"}
 
 
 @api_router.post("/auth/login", response_model=KeyAuthResponse)
 async def keyauth_login(login_data: KeyAuthLogin):
-    """Authenticate user with KeyAuth license key"""
-    result = keyauth_client.license_login(login_data.license_key)
+    """Authenticate user with KeyAuth username/password"""
+    result = keyauth_client.user_login(login_data.username, login_data.password)
     
     if result.get("success"):
         # Store session in database
@@ -194,8 +196,7 @@ async def keyauth_login(login_data: KeyAuthLogin):
             "username": result.get("username"),
             "subscription": result.get("subscription"),
             "expiry": result.get("expiry"),
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "license_key": hashlib.sha256(login_data.license_key.encode()).hexdigest()
+            "created_at": datetime.now(timezone.utc).isoformat()
         }
         await db.sessions.update_one(
             {"session_id": result.get("session_id")},

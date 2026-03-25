@@ -90,37 +90,37 @@ class XTOMAPITester:
         )
 
     def test_keyauth_login_invalid(self):
-        """Test KeyAuth login with invalid license key"""
+        """Test KeyAuth login with invalid username/password"""
         success, response = self.run_test(
-            "KeyAuth Login - Invalid Key",
+            "KeyAuth Login - Invalid Credentials",
             "POST",
             "auth/login",
-            200,  # KeyAuth returns 200 even for invalid keys, but success=false
-            data={"license_key": "invalid_test_key_12345"}
+            200,  # KeyAuth returns 200 even for invalid credentials, but success=false
+            data={"username": "invalid_user", "password": "invalid_pass"}
         )
         
         # Additional validation for KeyAuth response structure
         if success and response:
-            if not response.get("success", True):  # Should be false for invalid key
-                print("   ✅ Correctly rejected invalid license key")
+            if not response.get("success", True):  # Should be false for invalid credentials
+                print("   ✅ Correctly rejected invalid username/password")
                 return True, response
             else:
-                print("   ❌ Invalid key was accepted (unexpected)")
-                self.log_test("KeyAuth Invalid Key Validation", False, 
-                            "Invalid key was accepted")
+                print("   ❌ Invalid credentials were accepted (unexpected)")
+                self.log_test("KeyAuth Invalid Credentials Validation", False, 
+                            "Invalid credentials were accepted")
                 return False, response
         return success, response
 
     def test_keyauth_login_valid(self):
-        """Test KeyAuth login with potentially valid license key format"""
-        # Note: This will likely fail unless a real valid key is provided
+        """Test KeyAuth login with username/password format"""
+        # Note: This will likely fail unless real valid credentials are provided
         # But we test the API structure
         success, response = self.run_test(
             "KeyAuth Login - API Structure Test",
             "POST", 
             "auth/login",
             200,
-            data={"license_key": "TEST-XXXX-XXXX-XXXX"}
+            data={"username": "test_user", "password": "test_password"}
         )
         
         # Check response structure regardless of success
